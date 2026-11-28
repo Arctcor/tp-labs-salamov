@@ -29,6 +29,18 @@ namespace Lab1
                     }
                     Console.WriteLine($"{n}! = {Factorial(n)}");
                     break;
+
+                case 2:
+                    Console.Write("Введите n: ");
+                    if (!int.TryParse(Console.ReadLine(), out int a) || a < 0)
+                    {
+                        Console.WriteLine("Ошибка: нужно целое число от 0.");
+                        return;
+                    }
+
+                    System.Numerics.BigInteger[] m = fibo(a);
+                    Console.WriteLine(string.Join(", ", m));
+                    break;
             }
 
             System.Numerics.BigInteger Factorial(int n)
@@ -36,6 +48,20 @@ namespace Lab1
                 System.Numerics.BigInteger result = 1;
                 for (int i = 2; i <= n; i++)
                     result *= i;
+                return result;
+            }
+
+            System.Numerics.BigInteger[] fibo(int n)
+            {
+                System.Numerics.BigInteger[] result = new System.Numerics.BigInteger[n];
+                System.Numerics.BigInteger a = 0, b = 1, c;
+                for (int i = 0; i < n; i++)
+                {
+                    result[i] = a;
+                    c = a + b;
+                    a = b;
+                    b = c;
+                }
                 return result;
             }
         }
