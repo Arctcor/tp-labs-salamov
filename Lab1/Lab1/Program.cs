@@ -41,6 +41,24 @@ namespace Lab1
                     System.Numerics.BigInteger[] m = fibo(a);
                     Console.WriteLine(string.Join(", ", m));
                     break;
+
+                case 3:
+                    Console.Write("Введите n: ");
+                    if (!double.TryParse(Console.ReadLine(), out double b))
+                    {
+                        Console.WriteLine("Ошибка: нужно число.");
+                        return;
+                    }
+
+                    try
+                    {
+                        Console.WriteLine($"A = {f(b)}");
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine($"Ошибка: {ex.Message}");
+                    }
+                    break;
             }
 
             System.Numerics.BigInteger Factorial(int n)
@@ -63,6 +81,13 @@ namespace Lab1
                     b = c;
                 }
                 return result;
+            }
+
+            double f(double x)
+            {
+                if (x > -10 && x < -9) throw new ArgumentException("отрицательное число под корнем.");
+                else if (x <= -10) throw new ArgumentException("логарифм не определен.");
+                return (Math.Exp(x) - Math.Exp(-x)) / (x * x + 4) + Math.Sqrt(Math.Log(x + 10));
             }
         }
     }
