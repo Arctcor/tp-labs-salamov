@@ -59,6 +59,17 @@ namespace Lab1
                         Console.WriteLine($"Ошибка: {ex.Message}");
                     }
                     break;
+
+                case 4:
+                    Console.Write("Введите n: ");
+                    if (!double.TryParse(Console.ReadLine(), out double c) || c < -1 || c > 1)
+                    {
+                        Console.WriteLine("Ошибка: нужно число от -1 до 1.");
+                        return;
+                    }
+
+                    arctg(c);
+                    break;
             }
 
             System.Numerics.BigInteger Factorial(int n)
@@ -88,6 +99,25 @@ namespace Lab1
                 if (x > -10 && x < -9) throw new ArgumentException("отрицательное число под корнем.");
                 else if (x <= -10) throw new ArgumentException("логарифм не определен.");
                 return (Math.Exp(x) - Math.Exp(-x)) / (x * x + 4) + Math.Sqrt(Math.Log(x + 10));
+            }
+
+            void arctg(double x)
+            {
+                double res = 0, cur = x, count = 0, help = 3, a = -1;
+                
+                while(Math.Abs(cur) > 0.000001)
+                {
+                    res += cur;
+                    count ++;
+                    cur = (a * (Math.Pow(cur, help))) / help;
+                    a *= -1;
+                    help += 2;
+                }
+
+                Console.WriteLine($"Результат через ряды Тейлора: {res}");
+                Console.WriteLine($"Результат через функцию: {Math.Atan(x)}");
+                Console.WriteLine($"Модуль разницы: {Math.Abs(res - Math.Atan(x))}");
+                Console.WriteLine($"Число членов ряда: {count}");
             }
         }
     }
