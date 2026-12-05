@@ -10,14 +10,14 @@ namespace Lab2
         {
             if (eggsPerDay < 0)
             {
-                throw new ArgumentOutOfRangeException("Количество яиц не может быть отрицательным.");
+                throw new ArgumentOutOfRangeException("Количество яиц не может быть отрицательным");
             }
             this.eggsPerDay = eggsPerDay;
         }
 
         public override string Unit
         {
-            get { return "шт. яиц"; }
+            get { return "шт яиц"; }
         }
 
         public override double ProduceDaily()
@@ -27,7 +27,7 @@ namespace Lab2
 
         public override string ToString()
         {
-            return "Курица " + Name + " (возраст: " + Age + ") несёт " + ProduceDaily() + " " + Unit + " в день.";
+            return "Курица " + Name + " (возраст: " + Age + ") несёт " + ProduceDaily() + " " + Unit + " в день";
         }
     }
 }

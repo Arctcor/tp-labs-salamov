@@ -21,11 +21,11 @@ namespace Lab2
         {
             if (string.IsNullOrWhiteSpace(name))
             {
-                throw new ArgumentException("Имя не может быть пустым.");
+                throw new ArgumentException("Имя не может быть пустым");
             }
             if (age < 0)
             {
-                throw new ArgumentOutOfRangeException("Возраст не может быть отрицательным.");
+                throw new ArgumentOutOfRangeException("Возраст не может быть отрицательным");
             }
             this.name = name;
             this.age = age;

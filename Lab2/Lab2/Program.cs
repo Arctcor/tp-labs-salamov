@@ -12,12 +12,12 @@ namespace Lab2
         {
             Farm myFarm = new Farm("123");
 
-            Cow cow1 = new Cow("Буренка", 4, 15.5);
-            Cow cow2 = new Cow("Зорька", 3, 12.0);
-            Chicken chicken1 = new Chicken("Ряба", 1, 3);
-            Chicken chicken2 = new Chicken("Пеструшка", 2, 2);
-            Sheep sheep1 = new Sheep("Кудряшка", 5, 1.5);
-            Sheep sheep2 = new Sheep("Облачко", 2, 0.8);
+            Cow cow1 = new Cow("11", 4, 15.5);
+            Cow cow2 = new Cow("22", 3, 12.0);
+            Chicken chicken1 = new Chicken("33", 1, 3);
+            Chicken chicken2 = new Chicken("44", 2, 2);
+            Sheep sheep1 = new Sheep("55", 5, 1.5);
+            Sheep sheep2 = new Sheep("66", 2, 0.8);
 
             myFarm.AddAnimal(cow1);
             myFarm.AddAnimal(cow2);

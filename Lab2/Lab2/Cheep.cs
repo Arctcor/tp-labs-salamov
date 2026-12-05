@@ -10,7 +10,7 @@ namespace Lab2
         {
             if (woolKg < 0)
             {
-                throw new ArgumentOutOfRangeException("Количество шерсти не может быть отрицательным.");
+                throw new ArgumentOutOfRangeException("Количество шерсти не может быть отрицательным");
             }
             this.woolKg = woolKg;
         }
@@ -27,7 +27,7 @@ namespace Lab2
 
         public override string ToString()
         {
-            return "Овца " + Name + " (возраст: " + Age + ") даёт " + ProduceDaily() + " " + Unit + " в день.";
+            return "Овца " + Name + " (возраст: " + Age + ") даёт " + ProduceDaily() + " " + Unit + " в день";
         }
     }
 }

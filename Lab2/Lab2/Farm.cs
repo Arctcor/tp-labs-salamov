@@ -22,7 +22,7 @@ namespace Lab2
         {
             if (string.IsNullOrWhiteSpace(farmName))
             {
-                throw new ArgumentException("Название фермы не может быть пустым.");
+                throw new ArgumentException("Название фермы не может быть пустым");
             }
             this.farmName = farmName;
             this.animals = new List<FarmAnimal>();

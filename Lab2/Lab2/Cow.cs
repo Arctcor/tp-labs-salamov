@@ -11,7 +11,7 @@ namespace Lab2
         {
             if (milkLiters < 0)
             {
-                throw new ArgumentOutOfRangeException("Удой не может быть отрицательным.");
+                throw new ArgumentOutOfRangeException("Удой не может быть отрицательным");
             }
             this.milkLiters = milkLiters;
         }
@@ -28,7 +28,7 @@ namespace Lab2
 
         public override string ToString()
         {
-            return "Корова " + Name + " (возраст: " + Age + ") даёт " + ProduceDaily() + " " + Unit + " в день.";
+            return "Корова " + Name + " (возраст: " + Age + ") даёт " + ProduceDaily() + " " + Unit + " в день";
         }
     }
 }
